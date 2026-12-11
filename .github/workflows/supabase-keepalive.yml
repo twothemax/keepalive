@@ -1,13 +1,14 @@
-# Keeps the Investor Finder (VCF) and AeroVest-ai Supabase projects from being paused on the Free plan.
+# Keeps the Investor Finder (VCF) Supabase project from being paused on the Free plan.
+# AeroVest-ai was taken out on 2026-12-11: its site is off and it's an in-house project now, so it may pause. To
+# add it back, put AERO back in the matrix below (its secrets are still set).
 #
 # Why the old version wasn't enough: it read one row once a day. Supabase pauses a free project after "too little
 # database activity over a week" and says "a few requests a day is usually enough" (supabase.com/kb, free-project-pausing).
-# One request a day is below that. This version runs 6 times a day and makes 3 reads per project each time.
+# One request a day is below that. This version runs 6 times a day and makes 3 reads each time.
 #
-# Same secrets as before, nothing new to add:
-#   SUPABASE_VCF_URL, SUPABASE_VCF_ANON_KEY, SUPABASE_AERO_URL, SUPABASE_AERO_ANON_KEY
+# Secrets used: SUPABASE_VCF_URL, SUPABASE_VCF_ANON_KEY
 # Each run's log prints which project it reached (the project ID from the URL, which is not secret), so you can check
-# that VCF is mlcyeeyxzkqjtgyqbmlp and AERO is ptefqewijpydoqbtgdtg.
+# that VCF is mlcyeeyxzkqjtgyqbmlp. AeroVest-ai is ptefqewijpydoqbtgdtg.
 #
 # If a project is already paused, the reads fail and the run goes red. Nothing here can unpause a project: restore it
 # from the Supabase dashboard, then the next run keeps it awake.
@@ -28,7 +29,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [VCF, AERO]
+        project: [VCF]
     steps:
       - name: Read from keep_alive three times (${{ matrix.project }})
         env:
